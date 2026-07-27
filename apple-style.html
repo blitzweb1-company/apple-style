@@ -1,0 +1,224 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Apple Style — Galería de Diseño</title>
+<style>
+  @import url('https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap');
+  * { margin:0; padding:0; box-sizing:border-box; }
+  :root{
+    --bg:#000;
+    --bg2:#0a0a0c;
+    --ink:#f5f5f7;
+    --muted:#a1a1a6;
+    --blue:#2997ff;
+    --card:#1d1d1f;
+  }
+  body{
+    background:var(--bg);
+    color:var(--ink);
+    font-family:'Inter',-apple-system,sans-serif;
+    -webkit-font-smoothing:antialiased;
+  }
+  .wrap{ max-width:1100px; margin:0 auto; padding:0 24px; }
+
+  nav.topnav{
+    position:sticky; top:0; z-index:50;
+    backdrop-filter:blur(20px) saturate(180%);
+    background:rgba(0,0,0,.72);
+    border-bottom:1px solid rgba(255,255,255,.08);
+  }
+  nav.topnav .wrap{
+    height:52px;
+    display:flex; align-items:center; justify-content:space-between;
+  }
+  .brand{ font-weight:600; font-size:15px; }
+  .navlinks{ display:flex; gap:32px; list-style:none; font-size:13px; color:var(--muted); }
+  .navlinks a{ color:inherit; text-decoration:none; }
+  .navlinks a:hover{ color:var(--ink); }
+
+  .hero{
+    text-align:center;
+    padding:120px 24px 90px;
+    background:
+      radial-gradient(ellipse 60% 50% at 50% 0%, rgba(41,151,255,.18), transparent 70%),
+      var(--bg);
+  }
+  .hero .kicker{
+    font-size:19px; font-weight:600; color:var(--muted); margin-bottom:8px;
+  }
+  .hero h1{
+    font-size:clamp(48px,7vw,88px);
+    font-weight:700;
+    letter-spacing:-0.03em;
+    line-height:1.05;
+    background:linear-gradient(180deg,#fff 40%,#a1a1a6);
+    -webkit-background-clip:text; background-clip:text; color:transparent;
+  }
+  .hero p{
+    margin:20px auto 36px; max-width:560px;
+    font-size:21px; color:var(--muted); font-weight:400;
+  }
+  .hero-btns{ display:flex; gap:20px; justify-content:center; }
+
+  .pill-btn{
+    font-family:inherit; font-size:17px; font-weight:400;
+    padding:11px 22px; border-radius:980px; border:none; cursor:pointer;
+    transition:transform .15s ease, opacity .15s ease;
+  }
+  .pill-btn:hover{ transform:scale(1.02); }
+  .pill-blue{ background:var(--blue); color:#fff; }
+  .pill-blue:hover{ background:#409cff; }
+  .pill-outline{ background:transparent; color:var(--blue); }
+
+  section{ padding:90px 0; }
+  .section-title{
+    font-size:40px; font-weight:700; letter-spacing:-0.02em;
+    margin-bottom:12px;
+  }
+  .section-sub{ color:var(--muted); font-size:18px; margin-bottom:48px; max-width:520px; }
+
+  .card-grid{
+    display:grid; grid-template-columns:repeat(3,1fr); gap:16px;
+  }
+  .glass-card{
+    background:linear-gradient(160deg, rgba(255,255,255,.08), rgba(255,255,255,.02));
+    border:1px solid rgba(255,255,255,.1);
+    border-radius:22px;
+    padding:32px 28px;
+    transition:transform .3s cubic-bezier(.2,.8,.2,1), border-color .3s;
+  }
+  .glass-card:hover{ transform:translateY(-6px); border-color:rgba(255,255,255,.22); }
+  .glass-card .icon{
+    width:44px; height:44px; border-radius:12px;
+    background:linear-gradient(135deg,var(--blue),#7a5cff);
+    margin-bottom:22px;
+  }
+  .glass-card h3{ font-size:20px; font-weight:600; margin-bottom:10px; }
+  .glass-card p{ color:var(--muted); font-size:14.5px; line-height:1.55; }
+
+  .typebox{
+    background:var(--card); border-radius:24px; padding:56px;
+    display:flex; flex-direction:column; gap:28px;
+  }
+  .typebox .row{ display:flex; align-items:baseline; gap:20px; border-bottom:1px solid rgba(255,255,255,.08); padding-bottom:24px; }
+  .typebox .row:last-child{ border:none; padding-bottom:0; }
+  .typebox .tag{ font-size:12px; color:var(--muted); width:90px; }
+  .t1{ font-size:56px; font-weight:700; letter-spacing:-0.03em; }
+  .t2{ font-size:32px; font-weight:600; letter-spacing:-0.02em; }
+  .t3{ font-size:19px; font-weight:400; color:var(--muted); }
+
+  .formbox{
+    background:var(--card); border-radius:24px; padding:48px;
+    display:grid; grid-template-columns:1fr 1fr; gap:24px;
+  }
+  .field label{ display:block; font-size:13px; color:var(--muted); margin-bottom:10px; }
+  .field input{
+    width:100%; background:rgba(255,255,255,.06); border:1px solid rgba(255,255,255,.1);
+    border-radius:12px; padding:14px 16px; color:var(--ink); font-family:inherit;
+    font-size:15px; outline:none; transition:border-color .2s;
+  }
+  .field input:focus{ border-color:var(--blue); background:rgba(255,255,255,.09); }
+
+  .toggle-row{ display:flex; gap:28px; align-items:center; margin-top:36px; }
+  .switch{ width:51px; height:31px; border-radius:999px; background:var(--blue); position:relative; cursor:pointer; }
+  .switch::after{ content:''; position:absolute; top:2px; right:2px; width:27px; height:27px; background:#fff; border-radius:50%; }
+  .switch.off{ background:#39393d; }
+  .switch.off::after{ left:2px; right:auto; }
+
+  footer{
+    padding:48px 0; border-top:1px solid rgba(255,255,255,.08);
+    display:flex; justify-content:space-between; color:var(--muted); font-size:13px;
+  }
+
+  @media(max-width:800px){
+    .card-grid{ grid-template-columns:1fr; }
+    .formbox{ grid-template-columns:1fr; }
+    .navlinks{ display:none; }
+  }
+</style>
+</head>
+<body>
+
+<nav class="topnav">
+  <div class="wrap">
+    <div class="brand"> Apple Style</div>
+    <ul class="navlinks">
+      <li><a href="#">Componentes</a></li>
+      <li><a href="#">Tipografía</a></li>
+      <li><a href="#">Formularios</a></li>
+    </ul>
+  </div>
+</nav>
+
+<section class="hero">
+  <div class="kicker">Sistema de diseño</div>
+  <h1>Diseñado con<br>precisión.</h1>
+  <p>Superficies translúcidas, tipografía nítida y movimiento con propósito. Cada detalle, cuidado.</p>
+  <div class="hero-btns">
+    <button class="pill-btn pill-blue">Explorar</button>
+    <button class="pill-btn pill-outline">Ver más →</button>
+  </div>
+</section>
+
+<section class="wrap">
+  <div class="section-title">Componentes</div>
+  <div class="section-sub">Tarjetas translúcidas con profundidad y respuesta suave al interactuar.</div>
+  <div class="card-grid">
+    <div class="glass-card">
+      <div class="icon"></div>
+      <h3>Rendimiento</h3>
+      <p>Animaciones fluidas construidas con curvas de easing naturales.</p>
+    </div>
+    <div class="glass-card">
+      <div class="icon"></div>
+      <h3>Claridad</h3>
+      <p>Jerarquía visual precisa que guía la atención sin esfuerzo.</p>
+    </div>
+    <div class="glass-card">
+      <div class="icon"></div>
+      <h3>Detalle</h3>
+      <p>Cada esquina, sombra y transición pensada al milímetro.</p>
+    </div>
+  </div>
+</section>
+
+<section class="wrap">
+  <div class="section-title">Tipografía</div>
+  <div class="section-sub">Una escala pensada para titulares grandes y lectura cómoda.</div>
+  <div class="typebox">
+    <div class="row"><span class="tag">Display</span><span class="t1">Aa</span></div>
+    <div class="row"><span class="tag">Título</span><span class="t2">Diseñado en detalle</span></div>
+    <div class="row"><span class="tag">Cuerpo</span><span class="t3">Simplicidad que se siente, no solo se ve.</span></div>
+  </div>
+</section>
+
+<section class="wrap">
+  <div class="section-title">Formulario</div>
+  <div class="section-sub">Campos con fondo translúcido y foco en azul de sistema.</div>
+  <div class="formbox">
+    <div class="field">
+      <label>Nombre</label>
+      <input type="text" placeholder="Jorge Viccencio">
+    </div>
+    <div class="field">
+      <label>Correo</label>
+      <input type="email" placeholder="hola@blitz.dev">
+    </div>
+  </div>
+  <div class="toggle-row">
+    <div class="switch"></div>
+    <span style="color:var(--muted); font-size:14px;">Notificaciones activadas</span>
+    <div class="switch off"></div>
+    <span style="color:var(--muted); font-size:14px;">Modo avanzado desactivado</span>
+  </div>
+</section>
+
+<footer class="wrap">
+  <span>Blitz Web Dev — 2026</span>
+  <span>Estilo 02 / 08</span>
+</footer>
+
+</body>
+</html>
